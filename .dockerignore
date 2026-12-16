@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+.scratch
+docs
+tests
+playwright-report
+test-results
+drizzle
+.env*
+!.env.example
+*.log
+.DS_Store

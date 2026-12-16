@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-starter-config
+data:
+  BETTER_AUTH_URL: "https://starter.example.com"
+  NEXT_PUBLIC_APP_URL: "https://starter.example.com"
+  SMTP_HOST: "smtp.example.com"
+  SMTP_PORT: "587"
+  SMTP_FROM: "Enterprise Starter <no-reply@example.com>"
+  OTEL_SERVICE_NAME: "enterprise-starter"
