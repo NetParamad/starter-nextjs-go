@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ScrollTextIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -10,10 +11,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  Field,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Table,
@@ -96,7 +101,7 @@ export default async function AuditPage({
         </CardHeader>
         <CardContent>
           <form method="get" className="flex flex-col gap-4">
-            <FieldGroup className="grid gap-4 md:grid-cols-4 md:flex-row">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <Field>
                 <FieldLabel htmlFor="action">Action</FieldLabel>
                 <Input
@@ -104,6 +109,7 @@ export default async function AuditPage({
                   name="action"
                   defaultValue={action}
                   placeholder="member.role_updated"
+                  autoComplete="off"
                 />
               </Field>
               <Field>
@@ -113,6 +119,7 @@ export default async function AuditPage({
                   name="actorId"
                   defaultValue={actorId}
                   placeholder="User ID"
+                  autoComplete="off"
                 />
               </Field>
               <Field>
@@ -123,8 +130,8 @@ export default async function AuditPage({
                 <FieldLabel htmlFor="to">To</FieldLabel>
                 <Input id="to" name="to" type="date" defaultValue={to} />
               </Field>
-            </FieldGroup>
-            <div className="flex items-center gap-2">
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
               <Button type="submit">Apply filters</Button>
               <Link
                 href="/audit"
@@ -146,25 +153,41 @@ export default async function AuditPage({
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Time</TableHead>
-                <TableHead>Action</TableHead>
-                <TableHead>Actor</TableHead>
-                <TableHead>Target</TableHead>
-                <TableHead>IP</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {result.rows.length === 0 ? (
+          {result.rows.length === 0 ? (
+            <Empty className="border">
+              <EmptyHeader>
+                <EmptyMedia variant="icon">
+                  <ScrollTextIcon />
+                </EmptyMedia>
+                <EmptyTitle>No audit events match</EmptyTitle>
+                <EmptyDescription>
+                  Try a wider date range or clear the action and actor filters.
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Link
+                  href="/audit"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "sm" }),
+                  )}
+                >
+                  Clear filters
+                </Link>
+              </EmptyContent>
+            </Empty>
+          ) : (
+            <Table aria-label="Audit events">
+              <TableHeader>
                 <TableRow>
-                  <TableCell colSpan={5} className="text-muted-foreground">
-                    No audit events match these filters.
-                  </TableCell>
+                  <TableHead>Time</TableHead>
+                  <TableHead>Action</TableHead>
+                  <TableHead>Actor</TableHead>
+                  <TableHead>Target</TableHead>
+                  <TableHead>IP</TableHead>
                 </TableRow>
-              ) : (
-                result.rows.map((event) => (
+              </TableHeader>
+              <TableBody>
+                {result.rows.map((event) => (
                   <TableRow key={event.id}>
                     <TableCell className="text-muted-foreground">
                       {event.createdAt.toLocaleString("en-US", {
@@ -187,15 +210,16 @@ export default async function AuditPage({
                       {event.ipAddress ?? "—"}
                     </TableCell>
                   </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+                ))}
+              </TableBody>
+            </Table>
+          )}
 
           <div className="flex items-center justify-between">
             {result.page > 1 ? (
               <Link
                 href={`/audit${buildQuery(filterBase, result.page - 1)}`}
+                scroll={false}
                 className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
               >
                 Previous
@@ -206,6 +230,7 @@ export default async function AuditPage({
             {result.page < result.totalPages ? (
               <Link
                 href={`/audit${buildQuery(filterBase, result.page + 1)}`}
+                scroll={false}
                 className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
               >
                 Next

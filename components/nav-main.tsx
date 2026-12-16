@@ -43,6 +43,7 @@ export function NavMain({
                 <SidebarMenuButton
                   tooltip={item.title}
                   isActive={item.isActive}
+                  aria-current={item.isActive ? "page" : undefined}
                   render={<Link href={item.url} />}
                 >
                   {item.icon}

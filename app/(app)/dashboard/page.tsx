@@ -1,8 +1,10 @@
 import { and, count, desc, eq, gte } from "drizzle-orm";
+import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   ActivityIcon,
+  ArrowRightIcon,
   Building2Icon,
   ClockIcon,
   MailIcon,
@@ -10,6 +12,7 @@ import {
   UsersIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -17,10 +20,19 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { db } from "@/lib/db";
 import { auditLogs, invitation, member } from "@/lib/db/schema";
 import { getOrganizationContext } from "@/lib/session";
 import { hoursAgo } from "@/lib/time";
+import { cn } from "@/lib/utils";
 
 export const instant = false;
 export const metadata = { title: "Dashboard" };
@@ -105,21 +117,25 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <Card key={stat.title}>
+            <Card key={stat.title} className="transition-shadow hover:shadow-md">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Icon className="size-4 text-muted-foreground" />
-                  {stat.title}
+                <div className="flex items-start justify-between gap-3">
+                  <CardDescription>{stat.title}</CardDescription>
+                  <div className="flex size-9 items-center justify-center rounded-lg bg-muted text-foreground">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </div>
+                </div>
+                <CardTitle className="font-heading text-3xl font-semibold tracking-tight">
+                  {stat.value}
                 </CardTitle>
-                <CardDescription>{stat.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="font-heading text-3xl font-semibold">
-                  {stat.value}
+                <p className="text-xs text-muted-foreground">
+                  {stat.description}
                 </p>
               </CardContent>
             </Card>
@@ -137,27 +153,58 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             {recentAudit.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No audit events recorded yet.
-              </p>
+              <Empty className="border">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <ActivityIcon />
+                  </EmptyMedia>
+                  <EmptyTitle>No activity yet</EmptyTitle>
+                  <EmptyDescription>
+                    Audit events will appear here after members sign in or
+                    organization changes are made.
+                  </EmptyDescription>
+                </EmptyHeader>
+                <EmptyContent>
+                  <Link
+                    href="/audit"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                    )}
+                  >
+                    Open audit log
+                  </Link>
+                </EmptyContent>
+              </Empty>
             ) : (
-              recentAudit.map((event) => (
-                <div
-                  key={event.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border p-3"
-                >
-                  <div className="flex items-center gap-2">
-                    <ClockIcon className="size-4 text-muted-foreground" />
-                    <span className="text-sm font-medium">{event.action}</span>
+              <div className="flex flex-col gap-2">
+                {recentAudit.map((event) => (
+                  <div
+                    key={event.id}
+                    className="flex flex-col gap-1 rounded-lg border bg-muted/20 p-3 transition-colors hover:bg-muted/40 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="flex items-center gap-2">
+                      <ClockIcon
+                        className="size-4 text-muted-foreground"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm font-medium">{event.action}</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                      {event.createdAt.toLocaleString("en-US", {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                      })}
+                    </span>
                   </div>
-                  <span className="text-xs text-muted-foreground">
-                    {event.createdAt.toLocaleString("en-US", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                    })}
-                  </span>
-                </div>
-              ))
+                ))}
+                <Link
+                  href="/audit"
+                  className="mt-1 inline-flex w-fit items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  View full audit log
+                  <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             )}
           </CardContent>
         </Card>
@@ -169,13 +216,19 @@ export default async function DashboardPage() {
           </CardHeader>
           <CardContent className="flex flex-col gap-4 text-sm">
             <div className="flex items-center gap-2">
-              <Building2Icon className="size-4 text-muted-foreground" />
+              <Building2Icon
+                className="size-4 text-muted-foreground"
+                aria-hidden="true"
+              />
               <span className="font-medium">
                 {context.activeOrganization.name}
               </span>
             </div>
             <div className="flex items-center gap-2">
-              <ShieldCheckIcon className="size-4 text-muted-foreground" />
+              <ShieldCheckIcon
+                className="size-4 text-muted-foreground"
+                aria-hidden="true"
+              />
               <span>Role</span>
               <Badge variant="secondary" className="ml-auto capitalize">
                 {context.role}

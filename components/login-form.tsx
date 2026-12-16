@@ -68,7 +68,7 @@ export function LoginForm({
               ) : null}
 
               {state?.error ? (
-                <Alert variant="destructive">
+                <Alert id="login-error" variant="destructive">
                   <AlertTitle>Could not sign in</AlertTitle>
                   <AlertDescription>{state.error}</AlertDescription>
                 </Alert>
@@ -84,6 +84,8 @@ export function LoginForm({
                   placeholder="owner@example.com"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
+                  aria-invalid={state?.error ? true : undefined}
+                  aria-describedby={state?.error ? "login-error" : undefined}
                   required
                 />
               </Field>
@@ -104,6 +106,8 @@ export function LoginForm({
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
+                  aria-invalid={state?.error ? true : undefined}
+                  aria-describedby={state?.error ? "login-error" : undefined}
                   required
                 />
               </Field>
@@ -138,7 +142,7 @@ export function LoginForm({
               </p>
             </FieldGroup>
           </form>
-          <div className="relative hidden flex-col items-center justify-center gap-6 bg-muted p-8 md:flex">
+          <div className="relative hidden flex-col items-center justify-center gap-6 bg-gradient-to-br from-muted via-muted/70 to-primary/10 p-8 md:flex">
             <div className="relative z-10 flex max-w-xs flex-col items-center gap-4 text-center">
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <ShieldCheckIcon />
@@ -161,11 +165,12 @@ export function LoginForm({
                     <button
                       key={account.email}
                       type="button"
+                      aria-label={`Use demo ${account.role} account ${account.email}`}
                       onClick={() => {
                         setEmail(account.email);
                         setPassword(account.password);
                       }}
-                      className="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted"
+                      className="flex items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-xs transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                       <span className="font-medium capitalize">{account.role}</span>
                       <span className="truncate text-muted-foreground">

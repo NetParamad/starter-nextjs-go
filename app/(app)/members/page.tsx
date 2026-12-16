@@ -1,4 +1,5 @@
 import { and, desc, eq } from "drizzle-orm";
+import { MailIcon } from "lucide-react";
 import { redirect } from "next/navigation";
 import {
   cancelInvitationAction,
@@ -15,6 +16,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import {
   Table,
   TableBody,
@@ -108,7 +116,7 @@ export default async function MembersPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
+          <Table aria-label="Organization members">
             <TableHeader>
               <TableRow>
                 <TableHead>Name</TableHead>
@@ -124,11 +132,7 @@ export default async function MembersPage() {
                 const editable =
                   canManageMembers &&
                   !isSelf &&
-                  row.role !== "owner"
-                    ? true
-                    : canManageMembers && !isSelf && row.role === "owner" && canAssignOwner
-                      ? true
-                      : canManageMembers && !isSelf && row.role !== "owner";
+                  (row.role !== "owner" || canAssignOwner);
                 const displayRole = isAppRole(row.role)
                   ? roleLabels[row.role]
                   : row.role;
@@ -192,11 +196,20 @@ export default async function MembersPage() {
           </CardHeader>
           <CardContent>
             {invitationRows.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                No pending invitations.
-              </p>
+              <Empty className="border">
+                <EmptyHeader>
+                  <EmptyMedia variant="icon">
+                    <MailIcon />
+                  </EmptyMedia>
+                  <EmptyTitle>No pending invitations</EmptyTitle>
+                  <EmptyDescription>
+                    Invitations you send will stay here until they are accepted
+                    or expire.
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
             ) : (
-              <Table>
+              <Table aria-label="Pending invitations">
                 <TableHeader>
                   <TableRow>
                     <TableHead>Email</TableHead>

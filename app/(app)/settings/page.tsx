@@ -43,7 +43,7 @@ export default async function SettingsPage() {
       </div>
 
       <Tabs defaultValue="profile">
-        <TabsList>
+        <TabsList className="w-full justify-start overflow-x-auto sm:w-fit">
           <TabsTrigger value="profile">Profile</TabsTrigger>
           <TabsTrigger value="organization">Organization</TabsTrigger>
           <TabsTrigger value="danger">Danger zone</TabsTrigger>
@@ -107,7 +107,7 @@ export default async function SettingsPage() {
         </TabsContent>
 
         <TabsContent value="danger" className="pt-4">
-          <Card>
+          <Card className="ring-destructive/30">
             <CardHeader>
               <CardTitle>Delete organization</CardTitle>
               <CardDescription>

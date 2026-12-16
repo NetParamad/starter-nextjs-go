@@ -56,7 +56,7 @@ export function NavProjects({
                 align={isMobile ? "end" : "start"}
               >
                 <DropdownMenuItem
-                  onClick={() => window.open(item.url, "_blank", "noreferrer")}
+                  render={<a href={item.url} target="_blank" rel="noreferrer" />}
                 >
                   <span>Open endpoint</span>
                 </DropdownMenuItem>

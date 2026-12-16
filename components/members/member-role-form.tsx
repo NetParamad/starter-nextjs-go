@@ -65,7 +65,9 @@ export function MemberRoleForm({
         Save
       </Button>
       {state?.error ? (
-        <span className="text-xs text-destructive">{state.error}</span>
+        <span role="alert" className="text-xs text-destructive">
+          {state.error}
+        </span>
       ) : null}
     </form>
   );

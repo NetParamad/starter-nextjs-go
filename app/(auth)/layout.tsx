@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-svh flex-col bg-muted/30">
-      <header className="flex h-14 items-center justify-between px-4 sm:px-6">
+      <header className="flex h-14 items-center justify-between border-b bg-background/70 px-4 backdrop-blur sm:px-6">
         <Link href="/" className="font-heading text-sm font-semibold tracking-tight">
           Enterprise Starter
         </Link>

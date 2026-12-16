@@ -13,6 +13,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { getCurrentSession } from "@/lib/session";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
@@ -33,7 +40,7 @@ export default async function OnboardingPage() {
 
   return (
     <div className="flex min-h-svh flex-col bg-muted/30">
-      <header className="flex h-14 items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b bg-background/70 px-4 backdrop-blur sm:px-6">
         <span className="font-heading text-sm font-semibold tracking-tight">
           Enterprise Starter
         </span>
@@ -67,16 +74,24 @@ export default async function OnboardingPage() {
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
               {organizations.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
-                  You are not a member of any organization yet. Create one to
-                  get started.
-                </p>
+                <Empty className="border">
+                  <EmptyHeader>
+                    <EmptyMedia variant="icon">
+                      <Building2Icon />
+                    </EmptyMedia>
+                    <EmptyTitle>No organizations yet</EmptyTitle>
+                    <EmptyDescription>
+                      Create your first workspace using the form beside this
+                      card.
+                    </EmptyDescription>
+                  </EmptyHeader>
+                </Empty>
               ) : (
                 organizations.map((org) => (
                   <div
                     key={org.id}
                     data-organization-slug={org.slug}
-                    className="flex items-center justify-between gap-3 rounded-lg border p-3"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-background/60 p-3 transition-colors hover:bg-muted/40"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <Building2Icon className="size-4 text-muted-foreground" />

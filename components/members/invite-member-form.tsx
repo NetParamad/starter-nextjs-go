@@ -47,7 +47,7 @@ export function InviteMemberForm() {
 
       <form action={formAction} className="flex flex-col gap-4 sm:flex-row sm:items-end">
         <input type="hidden" name="role" value={role} />
-        <FieldGroup className="flex-1 sm:flex-row sm:items-end">
+        <FieldGroup className="flex-1 flex-col gap-4 sm:flex-row sm:items-end">
           <Field className="flex-1">
             <FieldLabel htmlFor="invite-email">Email address</FieldLabel>
             <Input
