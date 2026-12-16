@@ -120,7 +120,7 @@ export function LoginForm({
               <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
                 Or continue with
               </FieldSeparator>
-              <Field className="flex flex-col gap-2">
+              <Field className="flex flex-col gap-2.5">
                 <GoogleAuthButton />
                 {oidcEnabled ? (
                   <Button
@@ -133,7 +133,7 @@ export function LoginForm({
                   </Button>
                 ) : null}
               </Field>
-              <FieldDescription className="text-center">
+              <FieldDescription className="text-center leading-relaxed">
                 Accounts are invite-only. Ask your organization owner for an
                 invitation. <Link href="/signup">Learn more</Link>
               </FieldDescription>
@@ -170,7 +170,7 @@ export function LoginForm({
                         setEmail(account.email);
                         setPassword(account.password);
                       }}
-                      className="flex items-center justify-between gap-3 rounded-md px-2 py-2 text-left text-xs transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                      className="flex items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left text-sm transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                     >
                       <span className="font-medium capitalize">{account.role}</span>
                       <span className="truncate text-muted-foreground">
