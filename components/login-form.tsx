@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { ShieldCheckIcon } from "lucide-react";
 import { signInAction, signInOidcAction } from "@/actions/auth";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -103,27 +104,29 @@ export function LoginForm({
                   Sign in
                 </Button>
               </Field>
-              {oidcEnabled ? (
-                <>
-                  <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
-                    Or continue with
-                  </FieldSeparator>
-                  <Field>
-                    <Button
-                      variant="outline"
-                      type="submit"
-                      formAction={signInOidcAction}
-                      className="w-full"
-                    >
-                      Continue with SSO
-                    </Button>
-                  </Field>
-                </>
-              ) : null}
+              <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">
+                Or continue with
+              </FieldSeparator>
+              <Field className="flex flex-col gap-2">
+                <GoogleAuthButton />
+                {oidcEnabled ? (
+                  <Button
+                    variant="outline"
+                    type="submit"
+                    formAction={signInOidcAction}
+                    className="w-full"
+                  >
+                    Continue with SSO
+                  </Button>
+                ) : null}
+              </Field>
               <FieldDescription className="text-center">
                 Accounts are invite-only. Ask your organization owner for an
                 invitation. <Link href="/signup">Learn more</Link>
               </FieldDescription>
+              <p className="text-center text-xs text-muted-foreground">
+                Google sign-in is shown as UI preview and is not connected yet.
+              </p>
             </FieldGroup>
           </form>
           <div className="relative hidden items-center justify-center bg-muted p-8 md:flex">
