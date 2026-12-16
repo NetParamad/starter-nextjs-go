@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { ShieldCheckIcon } from "lucide-react";
 import { signInAction, signInOidcAction } from "@/actions/auth";
 import { GoogleAuthButton } from "@/components/google-auth-button";
@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
+import type { DemoAccount } from "@/lib/demo-accounts";
 import { cn } from "@/lib/utils";
 
 export function LoginForm({
@@ -25,14 +26,18 @@ export function LoginForm({
   nextPath,
   resetSuccess,
   oidcError,
+  demoAccounts,
   ...props
 }: React.ComponentProps<"div"> & {
   oidcEnabled: boolean;
   nextPath?: string;
   resetSuccess?: boolean;
   oidcError?: boolean;
+  demoAccounts?: DemoAccount[];
 }) {
   const [state, formAction, pending] = useActionState(signInAction, null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -77,6 +82,8 @@ export function LoginForm({
                   type="email"
                   autoComplete="email"
                   placeholder="owner@example.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   required
                 />
               </Field>
@@ -95,6 +102,8 @@ export function LoginForm({
                   name="password"
                   type="password"
                   autoComplete="current-password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   required
                 />
               </Field>
@@ -129,7 +138,7 @@ export function LoginForm({
               </p>
             </FieldGroup>
           </form>
-          <div className="relative hidden items-center justify-center bg-muted p-8 md:flex">
+          <div className="relative hidden flex-col items-center justify-center gap-6 bg-muted p-8 md:flex">
             <div className="relative z-10 flex max-w-xs flex-col items-center gap-4 text-center">
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <ShieldCheckIcon />
@@ -142,6 +151,34 @@ export function LoginForm({
                 infrastructure in one starter.
               </p>
             </div>
+            {demoAccounts?.length ? (
+              <div className="w-full max-w-xs rounded-lg border bg-background/80 p-3 text-left shadow-sm">
+                <p className="mb-2 text-xs font-medium text-muted-foreground">
+                  Demo accounts — click to fill
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  {demoAccounts.map((account) => (
+                    <button
+                      key={account.email}
+                      type="button"
+                      onClick={() => {
+                        setEmail(account.email);
+                        setPassword(account.password);
+                      }}
+                      className="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-muted"
+                    >
+                      <span className="font-medium capitalize">{account.role}</span>
+                      <span className="truncate text-muted-foreground">
+                        {account.email}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-2 border-t pt-2 text-[11px] text-muted-foreground">
+                  Password: {demoAccounts[0]?.password}
+                </p>
+              </div>
+            ) : null}
           </div>
         </CardContent>
       </Card>

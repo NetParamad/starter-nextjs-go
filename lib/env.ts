@@ -25,6 +25,11 @@ const envSchema = z.object({
   SEED_OWNER_NAME: z.string().default("Owner"),
   SEED_OWNER_EMAIL: z.string().email().default("owner@example.com"),
   SEED_OWNER_PASSWORD: z.string().min(8).default("ChangeMe123!"),
+  SEED_DEMO_PASSWORD: z.string().min(8).default("ChangeMe123!"),
+  SHOW_DEMO_ACCOUNTS: z
+    .enum(["true", "false"])
+    .default("false")
+    .transform((value) => value === "true"),
   SEED_ORGANIZATION_NAME: z.string().default("Acme Inc"),
   SEED_ORGANIZATION_SLUG: z.string().default("acme"),
 });

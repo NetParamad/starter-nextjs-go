@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
 import { auth } from "@/lib/auth";
+import { getDemoAccounts, shouldShowDemoAccounts } from "@/lib/demo-accounts";
 import { isOidcEnabled } from "@/lib/env";
 
 export const instant = false;
@@ -27,6 +28,7 @@ export default async function SignInPage({
         nextPath={next}
         resetSuccess={params.reset === "1"}
         oidcError={params.error === "oidc"}
+        demoAccounts={shouldShowDemoAccounts() ? getDemoAccounts() : undefined}
       />
     </div>
   );

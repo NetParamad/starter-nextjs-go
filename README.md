@@ -26,7 +26,16 @@ pnpm seed
 pnpm dev
 ```
 
-Open `http://localhost:3000`. Sign in with the seeded owner from `.env.local` (`owner@example.com` / `ChangeMe123!` by default). Select the seeded organization, then review Members, Audit, and Settings.
+Open `http://localhost:3000`. Sign in with any seeded demo account from `.env.local` (all use `ChangeMe123!` by default). Select the seeded organization, then review Members, Audit, and Settings.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Owner | `owner@example.com` | `ChangeMe123!` |
+| Admin | `admin@example.com` | `ChangeMe123!` |
+| Member | `member@example.com` | `ChangeMe123!` |
+| Viewer | `viewer@example.com` | `ChangeMe123!` |
+
+In development (or when `SHOW_DEMO_ACCOUNTS=true`), the sign-in page lists these accounts and clicking one fills the form. Set `SHOW_DEMO_ACCOUNTS=false` in production.
 
 Mailpit captures outgoing invitation and password-reset emails at `http://localhost:8025`.
 
@@ -42,7 +51,8 @@ See `.env.example` for all variables. Key variables:
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` — email delivery
 - `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_PROVIDER_NAME` — optional generic OIDC SSO
 - `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME` — optional OTLP export
-- `SEED_OWNER_*`, `SEED_ORGANIZATION_*` — owner seed command
+- `SEED_OWNER_*`, `SEED_DEMO_PASSWORD`, `SEED_ORGANIZATION_*` — demo account seed command
+- `SHOW_DEMO_ACCOUNTS` — show click-to-fill demo accounts on the sign-in page
 
 ## Scripts
 
