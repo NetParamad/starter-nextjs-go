@@ -10,5 +10,9 @@ export default async function ResetPasswordPage({
 }) {
   const params = await searchParams;
   const token = typeof params.token === "string" ? params.token : undefined;
-  return <ResetPasswordForm token={token} />;
+  return (
+    <div className="w-full max-w-md">
+      <ResetPasswordForm token={token} />
+    </div>
+  );
 }
